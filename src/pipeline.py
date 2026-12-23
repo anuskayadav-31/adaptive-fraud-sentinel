@@ -67,7 +67,7 @@ def feature_columns(df: pd.DataFrame) -> list[str]:
 
 def temporal_splits(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Early window = train + val (time-ordered); later window = test."""
-    df = df.sort_values("Time").reset_index(drop=True)
+    df = df.sort_values("Time").reset_index(drop=True)     #sorting dataset chronologically
     n = len(df)
     train_end = int(n * 0.56)
     val_end = int(n * 0.70)
